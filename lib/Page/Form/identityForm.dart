@@ -74,16 +74,27 @@ class IdentityFormState extends State<IdentityForm> {
                 TextFormField(
                   decoration: InputDecoration(
                       isDense: true,
+                      hintText: "(empty for factory default)",
                       contentPadding: EdgeInsets.only(
                           top: InputMargin, bottom: InputMargin)),
                   controller: _password,
                   obscureText: true,
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return 'Password is missing';
-                    }
-                    return null;
+                  // Allow empty password for factory default OpenWRT
+                ),
+                SizedBox(height: 15),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    setState(() {
+                      _displayName.text = "Factory Default";
+                      _username.text = "root";
+                      _password.text = "";
+                    });
                   },
+                  icon: Icon(Icons.settings_backup_restore),
+                  label: Text("Use Factory Defaults (root, no password)"),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.orange,
+                  ),
                 ),
                 Column(mainAxisAlignment: MainAxisAlignment.end, children: <
                     Widget>[

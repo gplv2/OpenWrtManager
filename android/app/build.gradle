@@ -60,16 +60,25 @@ android {
 
     signingConfigs {
        release {
-           keyAlias keystoreProperties['keyAlias']
-           keyPassword keystoreProperties['keyPassword']
-           storeFile file(keystoreProperties['storeFile'])
-           storePassword keystoreProperties['storePassword']
+           def storeFilePath = keystoreProperties['storeFile']
+           if (storeFilePath != null && storeFilePath != "") {
+               keyAlias keystoreProperties['keyAlias']
+               keyPassword keystoreProperties['keyPassword']
+               storeFile file(storeFilePath)
+               storePassword keystoreProperties['storePassword']
+           }
        }
    }
 
     buildTypes {
-        release {    
-            signingConfig signingConfigs.release
+        release {
+            def storeFilePath = keystoreProperties['storeFile']
+            if (storeFilePath != null && storeFilePath != "") {
+                signingConfig signingConfigs.release
+            } else {
+                // Use debug signing when no release keys configured
+                signingConfig signingConfigs.debug
+            }
         }
     }
 }
